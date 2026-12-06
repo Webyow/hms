@@ -1,7 +1,0 @@
-{
-  "name": "@medicore/data",
-  "version": "3.4.0",
-  "type": "module",
-  "main": "./src/index.js",
-  "exports": "./src/index.js"
-}
