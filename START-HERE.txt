@@ -1,0 +1,31 @@
+MEDICORE HMS v3.4.0 — START HERE
+
+This is the updated npm-workspaces monorepo. Do not run the old medicore-hms-react folder.
+Extract this ZIP. Open PowerShell in the top-level folder containing this file and package.json.
+
+1) Stop old Vite processes if they are using port 5173:
+   Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force
+
+2) Install workspace dependencies:
+   npm install
+
+3) Start the single-origin demo:
+   npm run dev
+
+4) Open the exact URL printed by Vite (normally http://localhost:5173).
+
+5) Run service, integrated journey and SDLC regression tests:
+   npm test
+   Expected current result: 52 passing tests.
+
+6) Create the production bundle:
+   npm run build
+
+Demo OTP: 123456
+Demo Super Admin: admin@medicore.demo
+Demo Hospital Admin: hospital@medicore.demo
+Demo Patient: patient@medicore.demo
+
+All records are fictional and stored in browser LocalStorage. Authentication, QR/ABDM, UPI, insurance, teleconsultation, ambulance dispatch and AI integrations are simulations. This is not production security, clinically validated software or a certified hospital system.
+
+Build note: the delivery environment could not complete npm install because its npm registry request timed out. Install dependencies successfully on your Windows machine before expecting Vite to start. See docs/BUILD-STATUS.md for exact verification.

@@ -1,0 +1,19 @@
+
+import React from 'react';
+import {Activity, BedDouble, CalendarClock, AlertTriangle, ArrowRight, FlaskConical, Pill, Siren, Wallet, Receipt, ClipboardList} from 'lucide-react';
+import { getOwnerMetrics, fromPaise } from '@medicore/data';
+const n=v=>Number(v||0).toLocaleString('en-IN');
+export default function CommandCentre({data,onNavigate}){
+ const occupied=data.beds.filter(x=>x.status==='Occupied').length, available=data.beds.filter(x=>x.status==='Available').length;
+ const pending=data.appointments.filter(x=>['Waiting','Confirmed','Checked in'].includes(x.status)).length;
+ const urgent=data.labOrders.filter(x=>x.priority==='Urgent'&&x.status!=='Verified').length;
+ const low=data.medicines.filter(x=>x.stock<20).length;
+ const metrics=getOwnerMetrics(data);
+ const money=p=>`₹${fromPaise(p).toLocaleString('en-IN',{maximumFractionDigits:0})}`;
+ const cards=[['Occupied beds',occupied,`${data.beds.length?Math.round(occupied/data.beds.length*100):0}% occupancy`,BedDouble],['Available beds',available,'Ready for admission',BedDouble],['Open appointments',pending,'Waiting or confirmed',CalendarClock],['Urgent lab orders',urgent,'Require clinical review',FlaskConical],['Low-stock medicines',low,'Reorder attention',Pill],['Unread alerts',data.notifications.filter(x=>!x.read).length,'Across demo departments',Siren],['Today collection',money(metrics.collectionPaise),'Settled patient and insurer receipts',Wallet],['Today expenses',money(metrics.expensesPaise),'Approved expenses and received stock',Receipt],['Net operating profit',money(metrics.profitPaise),'Billed revenue less posted expenses',Wallet],['Outstanding dues',money(metrics.outstandingPaise),'Patient and insurer receivables',Receipt],['Open tasks',metrics.pendingTasks,'Assigned actions awaiting completion',ClipboardList],['Open emergency cases',metrics.emergencyOpen,'Awaiting emergency closure',Siren]];
+ return <div className="page-content"><div className="welcome-row"><div><div className="eyebrow">HOSPITAL OPERATIONS / LIVE DEMO</div><h1>Hospital command centre</h1><p>Operational indicators are calculated from the shared demo data store.</p></div><span className="simulation-tag"><Activity size={13}/> LIVE LOCAL DATA</span></div>
+ <div className="command-kpis">{cards.map(([label,value,sub,Icon])=><button type="button" className="panel command-kpi-card" key={label} onClick={()=>onNavigate(label.includes('bed')?'admissions':label.includes('appointment')?'appointments':label.includes('lab')?'laboratory':label.includes('medicine')?'pharmacy':label.includes('alert')?'tasks':label.includes('collection')||label.includes('expenses')||label.includes('profit')||label.includes('dues')?'finance':label.includes('emergency')?'emergency':'tasks')}><span className="command-icon"><Icon size={19}/></span><small>{label}</small><b>{typeof value==='string'?value:n(value)}</b><span>{sub}</span></button>)}</div>
+ <div className="dashboard-grid"><section className="panel"><div className="panel-heading"><div><h3>Critical attention</h3><p>Items that need staff follow-up</p></div></div>{data.notifications.filter(x=>!x.read).map(x=><div className="command-alert" key={x.id}><AlertTriangle size={17}/><div><b>{x.title}</b><small>{x.detail}</small></div></div>)}{!data.notifications.some(x=>!x.read)&&<p className="empty-copy">No unread alerts.</p>}</section>
+ <section className="panel"><div className="panel-heading"><div><h3>Quick operations</h3><p>Open the key hospital workspaces</p></div></div>{[['Patient journey','journey'],['Admissions & wards','admissions'],['Appointments','appointments'],['Laboratory','laboratory'],['Radiology','radiology'],['Pharmacy POS','pharmacy-pos'],['Finance & ledger','finance'],['Procurement','procurement'],['Reports & analytics','reports']].map(([label,path])=><button className="command-link" key={path} onClick={()=>onNavigate(path)}>{label}<ArrowRight size={15}/></button>)}</section></div>
+ </div>
+}

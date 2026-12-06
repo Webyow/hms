@@ -1,0 +1,12 @@
+{
+  "name": "@medicore/doctor",
+  "private": true,
+  "version": "3.4.0",
+  "type": "module",
+  "dependencies": {
+    "@medicore/data": "*",
+    "@medicore/ui": "*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
